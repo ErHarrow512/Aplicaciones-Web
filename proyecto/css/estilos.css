@@ -1,0 +1,329 @@
+/* ==========================================================================
+   estilos.css · Examen práctico de Aplicaciones Web (HTML5 y CSS3)
+   Alumno: Juan Luis Díaz Urbina · Tema: Carnaval de Cádiz
+   Comentarios generados por la IA utilizada (Claude, de Anthropic).
+   Este archivo lo usan index.html y agrupaciones.html.
+   Estilo: fondo negro, letras blancas, enlaces del menú en rojo que pasan a
+   amarillo al seleccionarlos.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES
+   Colores y medidas guardados en un solo sitio con var(); si se cambia
+   un valor aquí, cambia en toda la web.
+   -------------------------------------------------------------------------- */
+:root {
+  --fondo: #000000;            /* negro: fondo de la página y de las cajas */
+  --texto: #ffffff;            /* blanco: color de las letras */
+  --gris: #1c1c1c;            /* gris muy oscuro: títulos y pies de las cajas */
+  --gris-claro: #444444;      /* gris medio: primera columna de la tabla */
+  --borde: #ffffff;            /* blanco: bordes de cajas, tabla y menú */
+  --rojo: #ff2a2a;             /* rojo: enlaces del menú */
+  --amarillo: #ffd400;         /* amarillo: enlace seleccionado */
+  --alto-cabecera: 72px;       /* alto de la cabecera fija */
+  --alto-pie: 56px;            /* alto del pie fijo */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. REGLAS GENERALES
+   -------------------------------------------------------------------------- */
+
+/* Quita márgenes por defecto y hace que el padding y el borde NO agranden
+   las cajas (box-sizing), para que los anchos sean predecibles. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo negro, letras blancas y tipografía de toda la web. */
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Los títulos usan una letra con serifa para dar aire de cartel de teatro. */
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. CABECERA FIJA
+   position: fixed la pega arriba y no se mueve al hacer scroll.
+   -------------------------------------------------------------------------- */
+.cabecera-fija {
+  position: fixed;             /* REQUISITO: cabecera fija en pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--alto-cabecera);
+  z-index: 10;                 /* por encima del contenido que pasa por debajo */
+  display: flex;               /* flex + align/justify: centra el título */
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  background: var(--fondo);
+  color: var(--texto);
+  text-align: center;
+  border-bottom: 3px solid var(--borde);
+}
+
+.cabecera-fija h1 {
+  font-size: 1.4rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. PIE FIJO CON GRADIENTE
+   Igual que la cabecera pero abajo; el fondo es un linear-gradient.
+   -------------------------------------------------------------------------- */
+.pie-fijo {
+  position: fixed;             /* REQUISITO: pie fijo en pantalla */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--alto-pie);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  /* REQUISITO: degradado lineal de izquierda (90deg) a derecha: negro -> rojo oscuro -> rojo */
+  background: linear-gradient(90deg, #000000, #5c0000, #c00000);
+  color: var(--texto);
+  font-weight: bold;
+  text-align: center;
+  border-top: 3px solid var(--borde);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. DISTRIBUCIÓN GENERAL (CSS Grid)
+   Dos columnas: menú a la izquierda (13rem) y el contenido a la derecha (1fr).
+   El padding de arriba y abajo evita que la cabecera y el pie fijos tapen
+   el contenido.
+   -------------------------------------------------------------------------- */
+.contenedor {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: calc(var(--alto-cabecera) + 1.25rem) 1rem calc(var(--alto-pie) + 1.25rem);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. MENÚ DE NAVEGACIÓN IZQUIERDO
+   -------------------------------------------------------------------------- */
+.menu {
+  align-self: start;           /* el menú mide lo que ocupa, no toda la altura */
+  position: sticky;            /* se queda visible mientras se baja la página */
+  top: calc(var(--alto-cabecera) + 1.25rem);
+  padding: 1rem;
+  background: var(--fondo);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+}
+
+.menu h2 {
+  margin-bottom: .5rem;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+
+.menu ul {
+  list-style: none;            /* quita las viñetas de la lista */
+}
+
+/* Letras de los enlaces del menú en ROJO. */
+.menu a {
+  display: block;              /* todo el recuadro es clicable, no solo el texto */
+  padding: .6rem .8rem;
+  border-radius: 6px;
+  color: var(--rojo);
+  font-weight: bold;
+  text-decoration: none;
+  transition: color .2s, background .2s, padding-left .2s;  /* suaviza el cambio */
+}
+
+/* REQUISITO: efecto :hover visible. Al pasar el ratón, hacer clic (:active) o
+   seleccionarlo con el teclado (:focus-visible), las letras pasan a AMARILLO,
+   el fondo se aclara un poco y el texto se desplaza a la derecha. */
+.menu a:hover,
+.menu a:focus-visible,
+.menu a:active {
+  background: var(--gris);
+  color: var(--amarillo);
+  padding-left: 1.3rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. LAS TRES CAJAS CENTRALES (CSS Grid de 3 columnas)
+   repeat(3, minmax(0, 1fr)) crea 3 columnas iguales; minmax(0, ...) evita
+   que una tabla ancha estire su columna.
+   -------------------------------------------------------------------------- */
+.cajas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;        /* las 3 cajas tienen la misma altura */
+}
+
+/* Caja: columna flexible con borde definido; el pie siempre queda abajo
+   porque el cuerpo ocupa el espacio sobrante (flex: 1). */
+.caja {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;            /* las esquinas redondeadas recortan el contenido */
+  background: var(--fondo);
+  color: var(--texto);
+  border: 2px solid var(--borde);    /* REQUISITO: bordes definidos */
+  border-radius: 10px;
+}
+
+.caja h2 {
+  padding: .6rem .8rem;
+  background: var(--gris);
+  border-bottom: 2px solid var(--borde);
+  color: var(--texto);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.caja-cuerpo {
+  flex: 1;                     /* ocupa todo el hueco entre título y pie */
+  padding: 1rem;
+}
+
+.caja-cuerpo p + p {
+  margin-top: .75rem;          /* separa un párrafo del siguiente */
+}
+
+/* REQUISITO: pie propio de cada caja. */
+.caja-pie {
+  padding: .5rem;
+  background: var(--gris);
+  border-top: 2px solid var(--borde);
+  color: var(--texto);
+  font-weight: bold;
+  text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. CAJA 2: IMAGEN CENTRADA Y AJUSTADA
+   -------------------------------------------------------------------------- */
+.caja-imagen {
+  display: flex;               /* centra la imagen horizontal y verticalmente */
+  align-items: center;
+  justify-content: center;
+}
+
+/* max-width: 100% la encoge si el contenedor es pequeño y height: auto
+   conserva la proporción, así no se deforma. */
+.caja-imagen img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. CAJA 3: TABLA DE 5 COLUMNAS
+   -------------------------------------------------------------------------- */
+
+/* Si la pantalla es muy estrecha, la tabla se desplaza en vez de romper la caja. */
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;   /* une los bordes de las celdas en uno solo */
+  font-size: .75rem;
+  text-align: center;
+}
+
+th, td {
+  padding: .45rem .15rem;
+  border: 1px solid var(--borde);
+}
+
+/* Fila de días (cabecera de la tabla). */
+thead th {
+  background: var(--gris);
+  color: var(--texto);
+}
+
+/* REQUISITO: primera columna destacada (primera celda de cada fila). */
+thead th:first-child,
+tbody td:first-child {
+  background: var(--gris-claro);
+  color: var(--texto);
+  font-weight: bold;
+}
+
+/* REQUISITO: 4.ª fila combinada (en el HTML lleva colspan="5") y centrada. */
+tfoot td {
+  background: var(--gris);
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. SEGUNDA PÁGINA (agrupaciones.html)
+   Tarjetas que se reparten solas: auto-fit crea tantas columnas de al menos
+   15rem como quepan.
+   -------------------------------------------------------------------------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+/* Caja de introducción que ocupa todo el ancho sobre las tarjetas. */
+.introduccion {
+  margin-bottom: 1rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. DISEÑO RESPONSIVE (móviles)
+   @media aplica estas reglas solo si la pantalla mide 1000px o menos.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+
+  /* Una sola columna: el menú pasa arriba y el contenido debajo. */
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  /* El menú deja de ser fijo al scroll y se muestra en horizontal. */
+  .menu {
+    position: static;
+  }
+
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  /* REQUISITO notable: las 3 cajas pasan a una sola columna. */
+  .cajas {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecera-fija h1 {
+    font-size: 1.05rem;
+  }
+}

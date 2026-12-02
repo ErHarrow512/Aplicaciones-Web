@@ -1,0 +1,58 @@
+PROMPTS UTILIZADOS CON LA IA
+Examen práctico de Aplicaciones Web (HTML5 y CSS3) - 2 de diciembre de 2026
+Alumno: Juan Luis Díaz Urbina
+
+IA utilizada: Claude (Anthropic) - https://claude.ai
+Enlace a la conversación compartida: https://claude.ai/chat/84598e3b-9a99-41e5-af3d-40f6729cea62
+
+--------------------------------------------------------------------------
+PROMPT 1
+"Quiero que me ayudes a hacer un examen práctico de HTML5 y CSS3 del módulo Aplicaciones Web (2.º CFGM Sistemas Microinformáticos y Redes, IES Rafael Alberti, Cádiz), sin darme el proyecto terminado: guíame paso a paso, explícame cada cosa, dame solo la pieza que te pida en cada momento y corrígeme el código que yo te enseñe. Me llamo Juan Luis Díaz Urbina y el enunciado es desarrollar una web temática sobre el Carnaval de Cádiz con esta disposición: una cabecera fija arriba con el texto "Examen AW — Juan Luis Díaz Urbina", un menú a la izquierda con efecto :hover y los enlaces "Carnaval Cádiz", "Google", "Mi Google Drive" (https://drive.google.com/drive/folders/1GqTjf8TrTDDF9ocu6TA59E8jvcWKw-Mx?usp=drive_link) y "Agrupaciones (2.ª web)", tres cajas alineadas en horizontal en el centro con Flexbox o CSS Grid, cada una con borde definido y pie propio (la primera con texto estructurado sobre el origen e historia del Carnaval, la segunda con una imagen del Gran Teatro Falla centrada y sin deformarse, y la tercera con una tabla de 5 columnas de lunes a viernes con la primera columna destacada y la 4.ª fila combinada con colspan="5" y centrada), y un pie fijo abajo con un linear-gradient. Los requisitos técnicos son: cabecera y pie con position: fixed, HTML5 semántico, todo el código HTML y CSS comentado por la IA explicando cada sección y regla clave, y el proyecto organizado en carpetas con rutas relativas que funcionen en local y en GitHub Pages (proyecto/index.html, proyecto/agrupaciones.html, proyecto/css/estilos.css, proyecto/img/Gran_Teatro_Falla.jpg y proyecto/prompts.txt). Para optar a notable o sobresaliente tengo que añadir diseño responsive con @media queries, de modo que las tres cajas pasen a una sola columna en móviles, una segunda página enlazada con la misma estética y publicar el proyecto en un hosting gratuito como GitHub Pages. Además debo entregar un archivo prompts.txt con todos los prompts que use, en orden, y el enlace a la IA utilizada. Empieza proponiéndome el orden de trabajo y ayúdame con el primer paso, y cuando termine cada parte, revísala y dime qué mejorar antes de pasar a la siguiente."
+--------------------------------------------------------------------------
+PROMPT 2
+"esa es la foto y este es el arbol, dime que poner en el esqueleto, esto puse de prompt, esta el mensaje entero"
+(Adjuntos: foto gran_teatro_falla.jpg, captura del árbol de carpetas y captura de prompts.txt)
+--------------------------------------------------------------------------
+PROMPT 3
+"esta bien así la estructura?"
+(Adjunto: captura del explorador de archivos)
+--------------------------------------------------------------------------
+PROMPT 4
+"te paso el esquema del index, revisalo y corrije todo lo que esté mal"
+(Adjunto: index.html)
+--------------------------------------------------------------------------
+PROMPT 5
+"en que lineas estan para poder cambiarlo mejor?"
+--------------------------------------------------------------------------
+PROMPT 6
+"el css no lo tengo, yo quiero que la pagina tenga fondo negro con letras blancas y que las letras para cambiar de apartados sean de color rojo y que cuando se seleccione pase a ser amarillo"
+(Adjunto: index_1.html)
+--------------------------------------------------------------------------
+PROMPT 7
+"hazlo completo teniendo en cuenta como va a ser el resultado final y ya lo modifico yo mismo"
+--------------------------------------------------------------------------
+PROMPT 8
+"que tal así?"
+(Adjunto: estilos.css)
+--------------------------------------------------------------------------
+PROMPT 9
+"estoy usando estos colores para ser exacto"
+(Adjunto: captura de las variables :root)
+--------------------------------------------------------------------------
+PROMPT 10
+"así?"
+(Adjunto: estilos_1.css)
+--------------------------------------------------------------------------
+PROMPT 11
+"yo los prompts los tengo así echame una mano a ponerlo bien"
+(Adjunto: captura de prompts.txt)
+--------------------------------------------------------------------------
+PROMPT 12
+"Yo tengo ya las agrupaciones de antemano siguiendo el estilo que quiero tener, dime como lo ves y corrige lo que veas mal, yo pienso que así está bastante bien"
+(Adjuntos: 2 capturas del navegador y agrupaciones.html)
+--------------------------------------------------------------------------
+PROMPT 13
+"los he puesto ya mas o menos como yo veo conveniente teniendo en cuenta lo que me has dado, vamos a publicarla en github ya porque despues tengo que meter el enlace a la página publicada en prompts.txt"
+--------------------------------------------------------------------------
+PROMPT 14
+"vale, ponme todos los prompts hasta aquí por favor"

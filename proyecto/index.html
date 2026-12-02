@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  index.html · Examen práctico de Aplicaciones Web (HTML5 y CSS3)
+  Alumno: Juan Luis Díaz Urbina · Tema: Carnaval de Cádiz
+  Comentarios generados por la IA utilizada (Claude, de Anthropic).
+-->
+<html lang="es"> <!-- lang="es": indica que la página está en español -->
+<head>
+  <meta charset="UTF-8"> <!-- Codificación que permite tildes y la ñ -->
+  <!-- Hace que la página se adapte al ancho del móvil (necesario para @media) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnaval de Cádiz · Examen AW · Juan Luis Díaz Urbina</title>
+  <!-- Enlace a la hoja de estilos, en la carpeta css/ (ruta relativa) -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- CABECERA FIJA: lleva el nombre completo del alumno (requisito) -->
+  <header class="cabecera-fija">
+    <h1>Examen AW — Juan Luis Díaz Urbina</h1>
+  </header>
+
+  <!-- Contenedor general: menú a la izquierda y contenido a la derecha -->
+  <div class="contenedor">
+
+    <!-- MENÚ LATERAL: enlaces con efecto :hover definido en el CSS -->
+    <nav class="menu" aria-label="Menú principal">
+      <h2>Enlaces</h2>
+      <ul>
+        <!-- target="_blank" abre el enlace en pestaña nueva; rel="noopener" es por seguridad -->
+        <li><a href="https://es.wikipedia.org/wiki/Carnaval_de_C%C3%A1diz" target="_blank" rel="noopener">Carnaval Cádiz</a></li>
+        <li><a href="https://www.google.com" target="_blank" rel="noopener">Google</a></li>
+        <!-- Enlace a mi carpeta compartida de Google Drive con las prácticas del módulo -->
+        <li><a href="https://drive.google.com/drive/folders/1GqTjf8TrTDDF9ocu6TA59E8jvcWKw-Mx?usp=drive_link" target="_blank" rel="noopener">Mi Google Drive</a></li>
+        <!-- Enlace a la segunda página del proyecto (misma carpeta, ruta relativa) -->
+        <li><a href="agrupaciones.html">Agrupaciones (2.ª web)</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL: aquí van las tres cajas -->
+    <main class="cajas">
+
+      <!-- CAJA 1 (izquierda): texto informativo sobre el origen del Carnaval -->
+      <article class="caja">
+        <h2>Origen e historia</h2>
+        <div class="caja-cuerpo">
+          <p>El Carnaval de Cádiz es una fiesta que se celebra antes de la Cuaresma y está declarada de Interés Turístico Internacional. Se relaciona con las fiestas que traían a la ciudad los comerciantes genoveses en el siglo XVI.</p>
+          <p>Lo que lo distingue es su sátira. Las agrupaciones convierten la actualidad en letras con ironía, humor y crítica, y las cantan en el Gran Teatro Falla y por las calles.</p>
+          <p>Cada año se celebra el Concurso de Agrupaciones, con coros, comparsas, chirigotas y cuartetos.</p>
+        </div>
+        <footer class="caja-pie">Pie de caja 1</footer>
+      </article>
+
+      <!-- CAJA 2 (centro): imagen del Gran Teatro Falla, centrada y sin deformar -->
+      <article class="caja">
+        <h2>El templo del Carnaval</h2>
+        <!-- caja-imagen centra la imagen; el alt describe la foto para lectores de pantalla -->
+        <div class="caja-cuerpo caja-imagen">
+          <!-- Ruta relativa a la carpeta img/ (funciona en local y en el hosting) -->
+          <img src="img/Gran_Teatro_Falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz" width="600" height="344">
+        </div>
+        <footer class="caja-pie">Gran Teatro Falla</footer>
+      </article>
+
+      <!-- CAJA 3 (derecha): tabla de 5 columnas, de lunes a viernes -->
+      <article class="caja">
+        <h2>Horario de sesiones</h2>
+        <div class="caja-cuerpo">
+          <!-- tabla-scroll evita que la tabla rompa la caja en pantallas estrechas -->
+          <div class="tabla-scroll">
+            <table>
+              <!-- Fila 1: días de la semana (abbr muestra el nombre completo al pasar el ratón) -->
+              <thead>
+                <tr>
+                  <th scope="col"><abbr title="Lunes">Lun</abbr></th>
+                  <th scope="col"><abbr title="Martes">Mar</abbr></th>
+                  <th scope="col"><abbr title="Miércoles">Mié</abbr></th>
+                  <th scope="col"><abbr title="Jueves">Jue</abbr></th>
+                  <th scope="col"><abbr title="Viernes">Vie</abbr></th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Fila 2: modalidad que actúa cada día (la primera columna se destaca con CSS) -->
+                <tr>
+                  <td>Coros</td>
+                  <td>Comp.</td>
+                  <td>Chirig.</td>
+                  <td>Cuart.</td>
+                  <td>Final</td>
+                </tr>
+                <!-- Fila 3: hora de inicio de cada sesión -->
+                <tr>
+                  <td>20:00</td>
+                  <td>20:30</td>
+                  <td>20:30</td>
+                  <td>21:00</td>
+                  <td>22:00</td>
+                </tr>
+              </tbody>
+              <!-- Fila 4: una sola celda combinada con colspan="5" que ocupa las 5 columnas -->
+              <tfoot>
+                <tr>
+                  <td colspan="5">Horario orientativo de las sesiones</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <footer class="caja-pie">Pie de caja 3</footer>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- PIE FIJO: usa un linear-gradient definido en el CSS (requisito) -->
+  <footer class="pie-fijo">
+    Carnaval de Cádiz · Juan Luis Díaz Urbina
+  </footer>
+
+</body>
+</html>
