@@ -94,8 +94,8 @@
     transition: transform .2s, border-color .2s;
   }
   /* Se levanta al pasar el ratón o al navegar con el teclado */
-  a.enlace:hover, a.enlace:focus-visible { transform: translateY(-4px); border-color: var(--acento); }
-  a.enlace:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  a.enlace[href]:hover, a.enlace[href]:focus-visible { transform: translateY(-4px); border-color: var(--acento); }
+  a.enlace[href]:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
   .icono {
     flex: none;
     display: grid;
@@ -111,7 +111,7 @@
   .detalle { display: block; font-size: .9rem; color: var(--suave); }
   /* Flecha que avanza al pasar el ratón */
   .flecha { flex: none; color: var(--acento); font-weight: 800; transition: transform .2s; }
-  a.enlace:hover .flecha { transform: translateX(4px); }
+  a.enlace[href]:hover .flecha { transform: translateX(4px); }
 
   /* Tarjeta del examen resaltada en ámbar */
   a.examen { border-color: var(--aviso); }
@@ -122,7 +122,7 @@
   /* Quita las animaciones a quien las tiene desactivadas en su sistema */
   @media (prefers-reduced-motion: reduce) {
     a.enlace, .flecha { transition: none; }
-    a.enlace:hover, a.enlace:focus-visible { transform: none; }
+    a.enlace[href]:hover, a.enlace[href]:focus-visible { transform: none; }
   }
 </style>
 </head>
@@ -209,8 +209,8 @@
     <h2>Examen del miércoles 2 de diciembre</h2>
     <ul>
       <li>
-        <!-- Cuando tenga el enlace del examen, cambio el # de href por la dirección completa -->
-        <a class="enlace examen" href="#" target="_blank" rel="noopener">
+        <!-- Sin href no es clicable. Con el enlace del examen, añade dentro de la etiqueta a: href="ENLACE" target="_blank" rel="noopener" -->
+        <a class="enlace examen">
           <span class="icono" aria-hidden="true">📝</span>
           <span class="texto">
             <span class="titulo">Enlace al examen</span>
